@@ -5,17 +5,31 @@ import PackageDescription
 
 let package = Package(
     name: "Sample-Mulch-Module-App",
+    platforms: [
+        .iOS(.v16)
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "Sample-Mulch-Module-App",
-            targets: ["Sample-Mulch-Module-App"]),
+        .library(name: "CoreModule", targets: ["CoreModule"]),
+        .library(name: "NetworkModule", targets: ["NetworkModule"]),
+        .library(name: "UIModule", targets: ["UIModule"])
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "Sample-Mulch-Module-App"),
-
+            name: "CoreModule",
+            path: "Sources/CoreModule"
+        ),
+        .target(
+            name: "NetworkModule",
+            dependencies: ["CoreModule"],
+            path: "Sources/NetworkModule"
+        ),
+        .target(
+            name: "UIModule",
+            dependencies: [
+                "CoreModule",
+                "NetworkModule"
+            ],
+            path: "Sources/UIModule"
+        )
     ]
 )
